@@ -1,0 +1,107 @@
+
+body {
+
+    background: linear-gradient(rgba(30, 11, 54, 0.75), rgba(60, 10, 83, 0.85)), 
+                url('bg.jpeg') no-repeat center center fixed;
+    background-size: cover; 
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+.container {
+    max-width: 600px;
+}
+
+h1 {
+    color: #ff7597;
+    font-size: 2.5rem;
+}
+
+.instruction {
+    color: #bfa3d4;
+    margin-bottom: 40px;
+}
+
+
+.cake-container {
+    position: relative;
+    width: 200px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+.cake-layer {
+    background: #ff5e7e;
+    border-radius: 10px 10px 0 0;
+}
+
+.layer-bottom {
+    width: 200px;
+    height: 70px;
+    background: #e63956;
+}
+
+.layer-top {
+    width: 160px;
+    height: 50px;
+    margin: 0 auto;
+    background: #ff8fa3;
+    border-bottom: 4px solid #fff; /* ක්‍රීම් එකක් වැනි හැඩයක් */
+}
+
+.candle {
+    width: 12px;
+    height: 40px;
+    background: linear-gradient(#00f2fe, #4facfe);
+    margin: 0 auto;
+    position: relative;
+    border-radius: 4px 4px 0 0;
+}
+
+
+.flame {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 20px;
+    background: #ffaa00;
+    border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+    box-shadow: 0 0 10px #ffaa00, 0 0 20px #ff5500;
+    animation: flicker 0.1s ease-in-out infinite alternate;
+}
+
+
+@keyframes flicker {
+    0% { transform: translateX(-50%) scale(1); }
+    100% { transform: translateX(-50%) scale(1.1) skewX(5deg); }
+}
+
+
+.flame.off {
+    display: none;
+}
+
+.wish-message {
+    margin-top: 30px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1s ease;
+}
+
+.wish-message.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+@media (max-width: 360px) {
+    h1 { font-size: 1.6rem; }
+    .wish-message h2 { font-size: 1.3rem; }
+    .wish-message p { font-size: 0.9rem; }
+}
